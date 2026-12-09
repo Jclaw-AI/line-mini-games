@@ -1,0 +1,29 @@
+{
+  "name": "line-mini-games",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "workspaces": [
+    "platform",
+    "games/*"
+  ],
+  "scripts": {
+    "build": "npm run build --workspaces --if-present",
+    "test": "npm run test --workspaces --if-present",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "server": "node --env-file-if-exists=.env --disable-warning=ExperimentalWarning platform/server/main.ts",
+    "start": "NODE_ENV=production node --env-file-if-exists=.env --disable-warning=ExperimentalWarning platform/server/main.ts",
+    "preview": "npm run build && npm run server",
+    "audio": "node games/oshiri-kick/scripts/make-audio.mjs"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "@types/ws": "^8.5.13",
+    "typescript": "~5.9.3",
+    "vite": "^7.3.2",
+    "vitest": "^3.2.4"
+  },
+  "license": "MIT"
+}

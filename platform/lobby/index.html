@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#f5eddb" />
+    <meta name="format-detection" content="telephone=no" />
+    <meta name="description" content="無料で遊べるミニゲーム集。LINE で友だちとランキングを競おう。" />
+    <meta property="og:title" content="ミニゲーム・アーケード" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 44'%3E%3Crect x='2' y='2' width='40' height='40' rx='10' fill='%23ae2922' stroke='%2326201c' stroke-width='2.5'/%3E%3Cpath d='M14 16h16v12H14z' fill='%23fff5df' stroke='%2326201c' stroke-width='2.2' stroke-linejoin='round'/%3E%3Ccircle cx='19' cy='22' r='2' fill='%2326201c'/%3E%3Ccircle cx='26' cy='22' r='2' fill='%23ae2922'/%3E%3C/svg%3E" />
+    <title>ミニゲーム・アーケード</title>
+    <script type="module" src="/src/main.ts"></script>
+  </head>
+  <body>
+    <div class="home">
+      <header class="top">
+        <div class="brand">
+          <svg class="mark" viewBox="0 0 44 44" aria-hidden="true"><rect x="2" y="2" width="40" height="40" rx="10" fill="#ae2922" stroke="#26201c" stroke-width="2.5"/><rect x="11" y="15" width="22" height="14" rx="3" fill="#fff5df" stroke="#26201c" stroke-width="2.2"/><path d="M16 22h5m-2.500-2.500v5" stroke="#26201c" stroke-width="2.2" stroke-linecap="round"/><circle cx="27.500" cy="22" r="2.300" fill="#ae2922" stroke="#26201c" stroke-width="1.5"/></svg>
+          <div><h1 id="title">ミニゲーム・アーケード</h1><p id="tagline"></p></div>
+        </div>
+        <div class="corner"><button type="button" class="lang" id="lang"></button><div id="me"></div></div>
+      </header>
+      <div id="account"></div>
+      <main>
+        <h2 id="pick"></h2>
+        <ul class="cards" id="cards" aria-live="polite"></ul>
+        <p class="note" id="status" role="status"></p>
+      </main>
+      <footer><p id="foot"></p><p id="operator">提供・運営：Example Inc.</p><a id="about" href="/about/?lang=ja">サービス・運営者について</a><div id="legal"></div></footer>
+    </div>
+  </body>
+</html>

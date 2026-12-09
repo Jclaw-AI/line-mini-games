@@ -1,0 +1,27 @@
+/* The site's one type system. Every game and the home page set type with these tokens:
+
+     font-family: var(--mg-display); font-weight: var(--mg-display-weight);   wordmarks, shout words, prompts, banners, big numbers
+     font-family: var(--mg-body);    font-weight: var(--mg-regular | --mg-bold); panels, labels, buttons, boards
+
+   The faces behind them depend on <html lang> (type.ts fetches only that locale's sheet):
+     en, ja    Dela Gothic One (display) and M PLUS Rounded 1c Bold (text; one weight, so
+               --mg-regular and --mg-bold look alike here)
+     zh-Hans   Noto Sans SC, Black for display
+     zh-Hant   Noto Sans TC, Black for display
+   so Chinese is never drawn from a Japanese font's kanji, and each stack falls back to the
+   phone's own font for that script while the web font loads. */
+:root {
+  --mg-display: "MG Display JA", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic", "Arial Black", system-ui, sans-serif;
+  --mg-body: "MG Body JA", "Hiragino Maru Gothic ProN", "Hiragino Sans", "Noto Sans JP", "Yu Gothic", system-ui, sans-serif;
+  --mg-display-weight: 900;
+  --mg-bold: 800;
+  --mg-regular: 500;
+}
+html[lang^="zh-Hans"] {
+  --mg-display: "MG Sans SC", "PingFang SC", "Noto Sans SC", "Source Han Sans SC", "Microsoft YaHei", system-ui, sans-serif;
+  --mg-body: var(--mg-display);
+}
+html[lang^="zh-Hant"] {
+  --mg-display: "MG Sans TC", "PingFang TC", "Noto Sans TC", "Source Han Sans TC", "Microsoft JhengHei", system-ui, sans-serif;
+  --mg-body: var(--mg-display);
+}

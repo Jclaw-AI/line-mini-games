@@ -1,0 +1,61 @@
+:root { --paper: #f5eddb; --stock: #fff7e7; --ink: #26201c; --soft: #5f5044; --rule: #a99a86; --red: #ae2922; --gold: #edb958;
+  --mg-paper: var(--stock); --mg-ink: var(--ink); --mg-soft: var(--soft); --mg-accent: var(--red); }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper) radial-gradient(#26201c12 .7px, transparent 1px) 0 0 / 6px 6px; color: var(--ink);
+  font: var(--mg-regular) 15px/1.5 var(--mg-body); }
+/* Display face for the wordmark, game names, the big initial and the play button (type.css). */
+:is(h1, h3, .art.plain, .go) { font-family: var(--mg-display); font-weight: var(--mg-display-weight); }
+.home { max-width: 760px; margin: 0 auto; padding: 12px 16px calc(24px + env(safe-area-inset-bottom, 0px)); }
+.top { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 6px 0 12px; border-bottom: 3px solid var(--ink); }
+.brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.mark { flex: none; width: 40px; height: 40px; transform: rotate(-5deg); }
+h1 { margin: 0; font-size: 22px; line-height: 1.3; letter-spacing: .02em; overflow-wrap: anywhere; }
+.brand p { margin: 2px 0 0; color: var(--soft); font-size: 12px; line-height: 1.3; }
+.lang { flex: none; min-width: 56px; min-height: 40px; padding: 0 10px; border: 1px solid var(--rule); background: var(--stock); color: var(--ink); font: inherit; font-size: 13px; font-weight: var(--mg-bold); cursor: pointer; touch-action: manipulation; }
+/* Top right: the language, then who is signed in. */
+.corner { flex: 0 1 auto; display: flex; align-items: center; gap: 8px; min-width: 0; }
+#operator { margin-bottom: 4px; }
+#about { color: var(--red); display: inline-block; padding: 6px 0; }
+#me { min-width: 0; max-width: 150px; }
+/* Signed out: the ways to sign in, under the masthead. Signed in it is empty and folds away. */
+#account { padding: 10px 0; border-bottom: 1px solid var(--rule); }
+#account:empty { display: none; }
+h2 { margin: 18px 0 10px; font-size: 13px; font-weight: var(--mg-bold); letter-spacing: .08em; color: var(--red); }
+.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); gap: 16px; margin: 0; padding: 0; list-style: none; }
+.card { display: grid; grid-template-rows: auto 1fr; height: 100%; border: 2px solid var(--ink); background: var(--stock); color: inherit; text-decoration: none; box-shadow: 5px 5px 0 var(--ink); transition: transform .08s, box-shadow .08s; -webkit-tap-highlight-color: transparent; }
+.card:active { transform: translate(3px, 3px); box-shadow: 2px 2px 0 var(--ink); }
+.card:focus-visible { outline: 3px solid var(--red); outline-offset: 3px; }
+@media (hover: hover) { .card:hover { transform: translate(-1px, -1px); box-shadow: 6px 6px 0 var(--ink); } }
+.art { aspect-ratio: 20 / 9; overflow: hidden; border-bottom: 2px solid var(--ink); background: #fbeed0; }
+.art img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 62%; }
+.art.plain { display: grid; place-items: center; background: var(--red) radial-gradient(#fff5df30 1px, transparent 1.4px) 0 0 / 8px 8px; color: var(--stock); font-size: 64px; line-height: 1; }
+.body { display: grid; min-width: 0; gap: 6px; align-content: start; padding: 12px 14px 14px; }
+h3 { margin: 0; font-size: 20px; line-height: 1.25; }
+.body p { margin: 0; color: var(--soft); font-size: 13px; line-height: 1.45; }
+dl { display: grid; grid-template-columns: minmax(0, 1fr); min-width: 0; gap: 2px; margin: 4px 0 0; padding: 8px 0 0; border-top: 1px dashed var(--rule); font-size: 13px; }
+dl div { display: flex; justify-content: space-between; gap: 10px; }
+dt { color: var(--soft); white-space: nowrap; }
+dd { margin: 0; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: var(--mg-bold); font-variant-numeric: tabular-nums; }
+dl .quiet dd { color: var(--soft); font-weight: var(--mg-regular); }
+dl .mine dd { color: var(--red); }
+.go { display: flex; align-items: center; justify-content: center; min-height: 46px; margin-top: 8px; background: var(--red); color: var(--stock); font-size: 17px; letter-spacing: .04em; }
+.note { margin: 14px 0 0; color: var(--soft); font-size: 13px; }
+.note:empty { display: none; }
+footer { margin-top: 26px; padding-top: 10px; border-top: 1px solid var(--rule); color: var(--soft); font-size: 12px; }
+footer p { margin: 0 0 4px; }
+@media (prefers-reduced-motion: reduce) { .card { transition: none; } }
+/* Phones: one compact row per game, so several fit on a screen and picking is one glance and one tap. */
+@media (max-width: 560px) {
+  .top:has(.mg-chip) .brand p { display: none; }
+  #me { max-width: 132px; }
+  .cards { gap: 12px; }
+  .card { grid-template-rows: none; grid-template-columns: 108px minmax(0, 1fr); box-shadow: 4px 4px 0 var(--ink); }
+  .art { aspect-ratio: auto; height: 100%; min-height: 108px; border-bottom: 0; border-right: 2px solid var(--ink); }
+  .art img { object-position: 50% 50%; }
+  .art.plain { font-size: 46px; }
+  .body { gap: 3px; padding: 9px 10px 10px; }
+  h3 { font-size: 17px; }
+  .body p { font-size: 12px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  dl { margin-top: 2px; padding-top: 5px; font-size: 12px; }
+  .go { min-height: 36px; margin-top: 5px; font-size: 15px; }
+}

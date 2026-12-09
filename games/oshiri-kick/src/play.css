@@ -1,0 +1,61 @@
+/* During a round the playfield takes the whole screen, centered; the HUD floats over it.
+   Loaded last, so these rules win over desk.css. */
+.desk[data-screen="game"] { width: 100%; margin: 0; }
+.desk[data-screen="game"] :is(.masthead, .desk-footer) { display: none; }
+.desk[data-screen="game"] .spread { display: block; margin: 0; }
+.desk[data-screen="game"] .stage { position: fixed; inset: 0; z-index: 1; display: grid; place-items: center; background: var(--ink); }
+.desk[data-screen="game"] .canvas-frame { width: 100%; height: 100%; border: 0; box-shadow: none; }
+.desk[data-screen="game"] canvas { width: 100%; height: 100% !important; aspect-ratio: auto; cursor: crosshair; touch-action: none; }
+
+/* Floating HUD: a slim ticket at the top. Taps on empty parts fall through to the playfield. */
+.desk[data-screen="game"] .game-hud {
+  position: fixed; z-index: 2; left: 50%; top: calc(env(safe-area-inset-top, 0px) + 10px); transform: translateX(-50%);
+  width: min(620px, calc(100% - 20px)); pointer-events: none;
+  background: #fff7e7e6; border: 2px solid var(--ink); box-shadow: 3px 3px 0 var(--ink);
+}
+.desk[data-screen="game"] .game-hud button { pointer-events: auto; }
+.desk[data-screen="game"] .steps { font-size: 10px; border-bottom-width: 1px; }
+.desk[data-screen="game"] .steps li { padding: 3px 8px; }
+.desk[data-screen="game"] .hud-body {
+  padding: 8px 10px; gap: 6px 14px;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas: "copy dist" "gauges gauges";
+}
+.desk[data-screen="game"] .play-copy { grid-area: copy; }
+.desk[data-screen="game"] .play-copy h2 { font-size: 16px; }
+.desk[data-screen="game"] .play-copy p { margin-top: 2px; font-size: 11px; }
+.desk[data-screen="game"] .distances { grid-area: dist; align-self: start; gap: 10px; }
+.desk[data-screen="game"] .distances dd { font-size: 13px; }
+.desk[data-screen="game"] .gauges { grid-area: gauges; grid-template-columns: 1fr 1fr; gap: 12px; }
+.desk[data-screen="game"] .track { height: 8px; }
+.desk[data-screen="game"] .angle-track i { height: 12px; }
+/* The big action button is for mouse and keyboard; on touch the playfield itself is the control. */
+.desk[data-screen="game"] .ink-button.action {
+  position: fixed; right: 16px; bottom: calc(env(safe-area-inset-bottom, 0px) + 16px);
+  width: auto; min-height: 40px; font-size: 14px !important; pointer-events: auto;
+}
+@media (pointer: coarse) { .desk[data-screen="game"] .ink-button.action { display: none; } }
+@media (max-width: 680px) {
+  .desk[data-screen="game"] .steps { font-size: 9px; }
+  .desk[data-screen="game"] .play-copy h2 { font-size: 14px; }
+  .desk[data-screen="game"] .play-copy p { font-size: 10px; }
+}
+
+/* The bottom instruments show angle and power; keep the top bars for screen readers only. */
+.desk[data-screen="game"] .gauges { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.desk[data-screen="game"] .hud-body { grid-template-areas: "copy dist"; }
+
+/* Aiming and charging are felt, not read: the HUD steps aside until the flyer is in the air. */
+.desk[data-phase="angle"] .game-hud, .desk[data-phase="power"] .game-hud { opacity: 0; transform: translate(-50%, -12px); }
+.desk[data-screen="game"] .game-hud { transition: opacity .25s ease, transform .25s ease; }
+
+/* Back to the list of games, left of the masthead mark. */
+.mast-left { display: flex; align-items: center; gap: 14px; min-width: 0; }
+.all-games { display: inline-flex; align-items: center; min-height: 36px; padding: 0 10px; border: 1.5px solid var(--ink); color: var(--ink); text-decoration: none; font-size: 12px; font-weight: var(--mg-bold); white-space: nowrap; background: #fff7e7; }
+.all-games:hover { background: #33251c0d; }
+/* Leave and sound during a kick: the masthead is hidden then, so they sit on the playfield's right edge, under the ticket and the
+   coaching card the playfield draws at 17% of its height. */
+.play-tools { display: none; }
+.desk[data-screen="game"] .play-tools { position: fixed; z-index: 3; right: 12px; top: max(calc(env(safe-area-inset-top, 0px) + 100px), calc(17svh + 60px)); display: flex; flex-direction: column; gap: 8px; }
+.play-tool { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 2px solid var(--ink); background: #fff7e7f0; color: var(--ink); box-shadow: 2px 2px 0 var(--ink); cursor: pointer; }
+.play-tool svg { width: 22px; height: 22px; }

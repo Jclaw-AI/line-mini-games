@@ -1,0 +1,9 @@
+/* Layout rules for LINE's in-app browser and phones in general. Import once from a game's entry.
+   Set <html data-line> when the user agent is LINE (see markLine in line.ts). */
+html { -webkit-text-size-adjust: 100%; }
+button, canvas, [role="button"] { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+canvas { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+/* Inside LINE: nothing selects, bounces or pulls to refresh, and the home indicator is respected. */
+html[data-line], html[data-line] body { overscroll-behavior: none; }
+html[data-line] body { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; padding-bottom: env(safe-area-inset-bottom, 0px); }
+html[data-line] :is(input, textarea) { -webkit-user-select: text; user-select: text; }

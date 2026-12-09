@@ -1,0 +1,21 @@
+{
+  "name": "@mini-games/platform",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "typecheck": "tsc --noEmit -p server/tsconfig.json && tsc --noEmit -p client/tsconfig.json && tsc --noEmit -p lobby/tsconfig.json",
+    "test": "vitest run",
+    "build": "vite build lobby --config lobby/vite.config.js",
+    "dev": "vite lobby --config lobby/vite.config.js"
+  },
+  "dependencies": {
+    "@fontsource-variable/noto-sans-sc": "^5.3.1",
+    "@fontsource-variable/noto-sans-tc": "^5.3.1",
+    "@fontsource/dela-gothic-one": "^5.3.0",
+    "@fontsource/m-plus-rounded-1c": "^5.3.0",
+    "@line/liff": "^2.27.0",
+    "opencc-js": "^1.4.2",
+    "ws": "^8.18.0"
+  }
+}

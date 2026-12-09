@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#f5eddb" />
+    <meta name="format-detection" content="telephone=no" />
+    <title>ぴったり10秒</title>
+    <script type="module" src="/src/main.ts"></script>
+  </head>
+  <body>
+    <main class="game">
+      <header>
+        <div class="bar"><a class="back" href="../" id="back"></a><button type="button" class="lang" id="lang"></button></div>
+        <h1 id="title"></h1>
+        <div id="account"></div>
+      </header>
+      <p class="how" id="how"></p>
+      <div class="clock" id="clock" aria-live="polite">0.00</div>
+      <button type="button" class="big" id="go"></button>
+      <p class="result" id="result" role="status"></p>
+      <h2 id="boardTitle"></h2>
+      <ol id="board"></ol>
+    </main>
+  </body>
+</html>

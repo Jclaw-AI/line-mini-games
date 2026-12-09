@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="description" content="おしりキック選手権：スマホに夢中な通行人のおしりを一発。どこまで飛ぶかで今日のランキングが決まる。" />
+    <meta property="og:title" content="おしりキック選手権" />
+    <meta property="og:description" content="一発蹴って、どこまで飛ぶか。LINEの友だちと飛距離を競おう。" />
+    <meta property="og:image" content="./assets/market_ink.png" />
+    <meta name="theme-color" content="#f5eddb" />
+    <meta name="format-detection" content="telephone=no" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 44'%3E%3Crect x='2' y='2' width='40' height='40' rx='10' fill='%23ae2922' stroke='%2326201c' stroke-width='2.5'/%3E%3Cpath d='M22 12c-7-4-14 1-14 9 0 7 6 12 14 12s14-5 14-12c0-8-7-13-14-9z' fill='%23fff5df' stroke='%2326201c' stroke-width='2.2' stroke-linejoin='round'/%3E%3Cpath d='M22 12.500c-2 6-2 13 0 20' fill='none' stroke='%2326201c' stroke-width='2' stroke-linecap='round'/%3E%3Cpath d='M40.6 33.0 L34.7 33.4 L34.6 39.3 L30.6 35.0 L26.0 38.7 L26.9 32.8 L21.1 31.5 L26.2 28.5 L23.7 23.2 L29.2 25.3 L31.8 20.0 L33.5 25.7 L39.3 24.4 L35.9 29.3Z' fill='%23edb958' stroke='%2326201c' stroke-width='1.8' stroke-linejoin='round'/%3E%3C/svg%3E" />
+    <title>おしりキック選手権</title>
+    <script type="module" src="/src/main.ts"></script>
+  </head>
+  <body>
+    <div id="game-container"></div>
+    <template id="desk-template">
+      <div class="desk" data-screen="title">
+        <header class="masthead">
+          <div class="mast-left"><a class="all-games" href="../" data-copy="allGames"></a>
+          <div class="brand"><svg class="mark" viewBox="0 0 44 44" aria-hidden="true"><rect x="2" y="2" width="40" height="40" rx="10" fill="#ae2922" stroke="#26201c" stroke-width="2.5"/><path d="M22 12c-7-4-14 1-14 9 0 7 6 12 14 12s14-5 14-12c0-8-7-13-14-9z" fill="#fff5df" stroke="#26201c" stroke-width="2.2" stroke-linejoin="round"/><path d="M22 12.500c-2 6-2 13 0 20" fill="none" stroke="#26201c" stroke-width="2" stroke-linecap="round"/><path d="M40.6 33.0 L34.7 33.4 L34.6 39.3 L30.6 35.0 L26.0 38.7 L26.9 32.8 L21.1 31.5 L26.2 28.5 L23.7 23.2 L29.2 25.3 L31.8 20.0 L33.5 25.7 L39.3 24.4 L35.9 29.3Z" fill="#edb958" stroke="#26201c" stroke-width="1.8" stroke-linejoin="round"/></svg><span><strong data-copy="brand">Oshiri Arcade</strong><small data-copy="series">Tokyo street sports</small></span></div></div>
+          <div class="settings">
+            <div class="account" data-x="account"></div>
+            <button type="button" class="lang-cycle" data-lang-cycle></button>
+            <div class="languages" role="group" data-label="language">
+              <button type="button" data-lang="0" lang="en" aria-label="English">EN</button>
+              <button type="button" data-lang="1" lang="ja">日本語</button>
+              <button type="button" data-lang="2" lang="zh-Hans">简体中文</button>
+              <button type="button" data-lang="3" lang="zh-Hant">繁體中文</button>
+            </div>
+            <button type="button" class="sound" data-sound aria-pressed="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3z"/><path class="sound-on" d="M16 9a4 4 0 0 1 0 6m2-9a8 8 0 0 1 0 12"/><path class="sound-off" d="m16 10 5 5m0-5-5 5"/></svg>
+              <span data-ref="soundText"></span>
+            </button>
+          </div>
+        </header>
+        <main>
+          <div class="spread">
+            <section class="intro" aria-labelledby="desk-title">
+              <div class="edition"><span class="issue"><span data-copy="issue"></span> <span data-ref="issueDate"></span></span><span data-copy="edition"></span></div>
+              <h1 id="desk-title" class="logo" lang="ja" aria-label="おしりキック選手権"><svg viewBox="0 0 340 112" aria-hidden="true">
+                <path class="logo-burst" d="M205.2 43.9 L187.2 47.2 L191.3 60.6 L177.6 56.5 L175.3 76.0 L164.9 55.7 L151.0 77.9 L153.7 53.0 L136.0 59.1 L143.1 44.9 L130.2 39.1 L144.0 31.5 L128.0 15.9 L152.1 22.5 L144.7 -1.8 L161.0 14.4 L168.1 -0.2 L174.3 12.8 L188.0 5.7 L182.8 23.0 L207.3 19.9 L185.5 34.3Z" fill="#edb958" stroke="#26201c" stroke-width="2.5" stroke-linejoin="round"/>
+                <path class="logo-lines" d="M4 8h70M4 66h48M300 70h36" stroke="#26201c" stroke-width="2.5" stroke-linecap="round"/>
+                <text class="logo-ink" x="2" y="57" font-size="47">おしり</text>
+                <g class="logo-kick" transform="rotate(-5 250 40)"><text x="170" y="62.5" font-size="52" fill="#26201c">キック</text><text x="167.500" y="60" font-size="52" fill="#ae2922" stroke="#26201c" stroke-width="2.2" stroke-linejoin="round" paint-order="stroke">キック</text></g>
+                <path d="M2 74h124l-9 16 9 16H2z" fill="#ae2922" stroke="#26201c" stroke-width="2.5" stroke-linejoin="round"/>
+                <text x="11" y="99.500" font-size="24" fill="#fff5df">選手権</text>
+                <text class="logo-en" x="138" y="95" font-size="10.5">OSHIRI KICK CHAMPIONSHIP</text>
+                <path d="M138 101h198" stroke="#26201c" stroke-width="1.5"/>
+              </svg></h1>
+              <p class="subtitle" data-copy="tagline"></p>
+              <p class="intro-copy" data-copy="intro"></p>
+            </section>
+            <div class="start-controls">
+              <button type="button" class="ink-button primary" data-tap><span data-copy="start">Start</span><span aria-hidden="true">→</span></button>
+              <p class="key-hint"><kbd data-copy="space">Space</kbd> <span data-copy="spaceHint"></span></p>
+              <div class="club">
+                <p class="notice" data-x="kicked" hidden><span data-x="kickedText"></span><button type="button" class="text-link" data-x="revenge" data-s="revenge"></button></p>
+                <p class="notice spotlight" data-x="spotlight" hidden><span data-x="spotlightText"></span><button type="button" class="text-link" data-x="spotlightKick" data-s="kickThem"></button></p>
+                <p class="notice rival" data-x="rival" hidden><span data-x="rivalText"></span><button type="button" class="text-link" data-x="rivalClear" data-s="rivalClear"></button></p>
+                <nav class="club-nav">
+                  <button type="button" class="ticket" data-open="board"><span data-s="boardBtn"></span><small data-x="placeText"></small></button>
+                  <button type="button" class="ticket" data-open="race"><span data-s="raceBtn"></span><small data-s="raceSub"></small></button>
+                  <button type="button" class="ticket" data-open="shop"><span data-s="shopBtn"></span><small data-x="coinText"></small></button>
+                  <button type="button" class="ticket" data-open="book"><span data-s="bookBtn"></span><small data-x="bookText"></small></button>
+                </nav>
+                <section class="daily" data-x="daily" hidden>
+                  <div class="daily-head"><strong data-s="dailyTitle"></strong><span data-x="streakText"></span></div>
+                  <ul data-x="dailyList"></ul>
+                </section>
+              </div>
+            </div>
+            <div class="stage">
+              <div class="canvas-frame"><canvas width="720" height="450" data-ref="canvas" data-label="canvasLabel" role="img"><span data-copy="canvasFallback"></span></canvas></div>
+              <div class="venue"><span class="venue-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M19 10c0 5-7 10-7 10S5 15 5 10a7 7 0 1 1 14 0Z"/><circle cx="12" cy="10" r="2.2"/></svg></span><div><span class="kicker" data-copy="venueLabel"></span><strong data-ref="venue"></strong></div><button type="button" class="text-link venue-change" data-open="trip" data-s="change"></button></div>
+            </div>
+            <div class="play-tools" data-ref="playTools"><button type="button" class="play-tool" data-quit data-label="quit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+            <section class="game-hud" aria-labelledby="play-title" hidden>
+              <ol class="steps" data-label="stageLabel">
+                <li data-step="0"><span aria-hidden="true">01</span><span data-copy="angle"></span></li>
+                <li data-step="1"><span aria-hidden="true">02</span><span data-copy="power"></span></li>
+                <li data-step="2"><span aria-hidden="true">03</span><span data-copy="follow"></span></li>
+              </ol>
+              <div class="hud-body">
+                <div class="play-copy"><h2 id="play-title" data-ref="phaseTitle" tabindex="-1"></h2><p data-ref="phaseHint" role="status"></p></div>
+                <div class="gauges">
+                  <div class="gauge" data-gauge="angle"><div class="gauge-label"><span data-copy="angle"></span><strong data-ref="angleText"></strong></div><meter class="sr-only" data-ref="angleMeter" data-label="angle" min="15" max="75" low="35" high="50" optimum="42" value="15"></meter><div class="track angle-track" aria-hidden="true"><i></i></div></div>
+                  <div class="gauge" data-gauge="power"><div class="gauge-label"><span data-copy="power"></span><strong data-ref="powerText"></strong></div><meter class="sr-only" data-ref="powerMeter" data-label="power" min="0" max="100" value="0"></meter><div class="track power-track" aria-hidden="true"><i></i></div></div>
+                </div>
+                <dl class="distances"><div><dt data-copy="current"></dt><dd data-ref="current"></dd></div><div><dt data-copy="best"></dt><dd data-ref="best"></dd></div></dl>
+                <button type="button" class="ink-button primary action" data-tap data-ref="action" aria-describedby="play-title"><span data-ref="actionText"></span><span aria-hidden="true">→</span></button>
+              </div>
+            </section>
+            <section class="results" aria-labelledby="result-title" hidden>
+              <div class="extra"><span data-copy="extra"></span><span data-ref="round"></span></div>
+              <div class="result-body">
+                <div class="result-tag"><span class="kicker" data-copy="fieldReport"></span><span class="record" data-ref="record" data-copy="record" hidden></span></div>
+                <h2 id="result-title" data-ref="headline" tabindex="-1"></h2>
+                <canvas class="land-shot" data-x="landShot" role="img" aria-hidden="true"></canvas>
+                <div class="score"><strong data-ref="score"></strong><span data-copy="meters"></span></div>
+                <dl class="score-details"><div><dt data-copy="gameDistance"></dt><dd data-ref="gameDistance"></dd></div><div><dt data-copy="realDistance"></dt><dd data-ref="realDistance"></dd></div><div><dt data-copy="chains"></dt><dd data-ref="chains"></dd></div><div><dt data-copy="coins"></dt><dd class="coins"><span class="coin" aria-hidden="true"></span><span data-ref="coins" aria-hidden="true"></span><span class="sr-only" data-ref="coinTotal"></span></dd></div></dl>
+                <p class="verdict" data-x="verdict" role="status"></p>
+                <div class="rewards" data-x="rewards" hidden></div>
+                <div class="flight-map" data-x="map" role="img" data-s-label="mapLabel"></div>
+                <div class="result-actions"><button type="button" class="ink-button primary" data-tap><span data-copy="replay"></span><span aria-hidden="true">↻</span></button><button type="button" class="ink-button line" data-x="share" hidden><span data-s="share"></span></button><button type="button" class="ink-button secondary" data-home><span data-copy="menu"></span></button></div>
+              </div>
+            </section>
+          </div>
+          <section class="manual" aria-labelledby="manual-title">
+            <div class="manual-heading"><h2 id="manual-title" data-copy="how"></h2><span data-copy="manual"></span></div>
+            <ol class="manual-grid">
+              <li><div class="diagram"><svg viewBox="0 0 88 60" fill="none" aria-hidden="true"><rect x="8" y="42" width="72" height="10" stroke="currentColor" stroke-width="2"/><rect x="10" y="44" width="52" height="6" fill="#ae2922"/><path d="M68 40v14" stroke="currentColor" stroke-width="2"/><circle cx="44" cy="20" r="11" stroke="currentColor" stroke-width="1.5" stroke-dasharray="3 3"/><circle cx="44" cy="20" r="5" fill="currentColor"/><path d="M44 4v4m0 24v4M28 20h4m24 0h4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></div><div><span class="step-no">01</span><h3 data-copy="angleCard"></h3><p data-copy="angleGuide"></p></div></li>
+              <li><div class="diagram"><svg viewBox="0 0 88 60" fill="none" aria-hidden="true"><path d="M12 50c10-30 30-42 62-40" stroke="currentColor" stroke-width="2" stroke-dasharray="4 4"/><path d="m66 4 9 6-8 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="m14 36 3 8 8-3-5 7 6 6-9-1-3 8-3-8-8 1 6-6-5-7 8 3z" fill="#ae2922" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></div><div><span class="step-no">02</span><h3 data-copy="powerCard"></h3><p data-copy="powerGuide"></p></div></li>
+              <li><div class="diagram"><svg viewBox="0 0 88 60" fill="none" aria-hidden="true"><circle cx="44" cy="30" r="25" stroke="currentColor" stroke-width="1.5" stroke-dasharray="3 3"/><circle cx="44" cy="30" r="16" stroke="#ae2922" stroke-width="3"/><circle cx="44" cy="30" r="7" stroke="currentColor" stroke-width="2"/><path d="M44 4v8m0 36v8M18 30h8m36 0h8" stroke="currentColor" stroke-width="2"/></svg></div><div><span class="step-no">03</span><h3 data-copy="followCard"></h3><p data-copy="followGuide"></p></div></li>
+              <li><div class="diagram"><svg viewBox="0 0 88 60" fill="none" aria-hidden="true"><path d="M4 52h80" stroke="currentColor" stroke-width="2"/><path d="M6 14c8 4 16 18 22 38 6-26 14-34 20-34s12 10 16 34c3-14 8-22 16-24" stroke="currentColor" stroke-width="2" stroke-dasharray="4 4"/><circle cx="28" cy="50" r="5" fill="#ae2922"/><circle cx="64" cy="50" r="5" fill="#ae2922"/><path d="M20 40l-4-4m20 4 4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></div><div><span class="step-no">04</span><h3 data-copy="bounceCard"></h3><p data-copy="bounceGuide"></p></div></li>
+              <li><div class="diagram"><svg viewBox="0 0 88 60" fill="none" aria-hidden="true"><circle cx="20" cy="30" r="12" fill="#edb958" stroke="currentColor" stroke-width="2"/><path d="M20 23v14m-4-10h8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="m38 30h10m-4-4 4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M54 40V22h10l4 9c6 0 12 2 14 7v2z" fill="#ae2922" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M54 40h28v4H54z" fill="currentColor"/></svg></div><div><span class="step-no">05</span><h3 data-copy="shoeCard"></h3><p data-copy="shoeGuide"></p></div></li>
+            </ol>
+          </section>
+        </main>
+        <dialog class="sheet" data-sheet="board" aria-labelledby="board-title">
+          <header><h2 id="board-title" data-s="boardTitle"></h2><button type="button" class="close" data-close data-s-label="close">×</button></header>
+          <div class="segmented" data-x="scopeSwitch">
+            <button type="button" data-scope="all" data-s="scopeAll"></button>
+            <button type="button" data-scope="friends" data-s="scopeFriends"></button>
+          </div>
+          <div class="chips board-kinds" data-x="kindSwitch">
+            <button type="button" class="chip" data-kind="distance" data-s="kindDistance"></button>
+            <button type="button" class="chip" data-kind="kicks" data-s="kindKicks"></button>
+            <button type="button" class="chip" data-kind="kicked" data-s="kindKicked"></button>
+            <span class="chip-gap"></span>
+            <button type="button" class="chip" data-period="today" data-s="periodToday"></button>
+            <button type="button" class="chip" data-period="week" data-s="periodWeek"></button>
+          </div>
+          <p class="sheet-note board-explain" data-x="boardExplain"></p>
+          <ol class="rows" data-x="boardList"></ol>
+          <ol class="rows mine-row" data-x="boardMine" hidden></ol>
+          <div class="invite" data-x="invite" hidden>
+            <p data-s="inviteNote"></p>
+            <button type="button" class="ink-button line" data-x="inviteBtn" data-s="inviteBtn"></button>
+          </div>
+          <p class="sheet-note" data-s="boardNote"></p>
+        </dialog>
+        <dialog class="sheet" data-sheet="trip" aria-labelledby="trip-title">
+          <header><h2 id="trip-title" data-s="tripTitle"></h2><button type="button" class="close" data-close data-s-label="close">×</button></header>
+          <div class="segmented" role="group" data-x="modeSwitch">
+            <button type="button" data-mode="single" data-s="modeSingle"></button>
+            <button type="button" data-mode="relay" data-s="modeRelay"></button>
+          </div>
+          <p class="sheet-note" data-x="modeNote"></p>
+          <div class="relay-status" data-x="relayStatus" hidden></div>
+          <h3 class="sheet-sub" data-s="tripCity"></h3>
+          <div class="chips" data-x="cityList"></div>
+          <ul class="starts" data-x="startList"></ul>
+          <div data-x="goalBox" hidden>
+            <h3 class="sheet-sub" data-s="tripGoal"></h3>
+            <div class="chips" data-x="goalList"></div>
+          </div>
+          <h3 class="sheet-sub" data-s="tripHeading"></h3>
+          <div class="trip-aim">
+            <div class="compass" data-x="compass"></div>
+            <div class="route-map" data-x="routeMap" role="img" data-s-label="routeMapLabel"></div>
+          </div>
+          <p class="sheet-note route-preview" data-x="routePreview"></p>
+          <div class="sheet-actions"><button type="button" class="ink-button primary" data-x="tripGo" data-s="tripGo"></button></div>
+        </dialog>
+        <dialog class="sheet" data-sheet="shop" aria-labelledby="shop-title">
+          <header><h2 id="shop-title" data-s="shopTitle"></h2><button type="button" class="close" data-close data-s-label="close">×</button></header>
+          <p class="wallet"><span class="coin" aria-hidden="true"></span><strong data-x="shopCoins"></strong></p>
+          <ul class="shop" data-x="shopList"></ul>
+          <p class="sheet-note"><span data-s="shopNote"></span> <button type="button" class="text-link" data-x="signOut" data-s="signOut"></button></p>
+        </dialog>
+        <dialog class="sheet" data-sheet="book" aria-labelledby="book-title">
+          <header><h2 id="book-title" data-s="bookTitle"></h2><button type="button" class="close" data-close data-s-label="close">×</button></header>
+          <p class="wallet" data-x="bookCount"></p>
+          <p class="sheet-note" data-s="bookNote"></p>
+          <div class="book" data-x="bookGrid"></div>
+          <h3 class="sheet-sub" data-s="bookSights"></h3>
+          <ul class="sights" data-x="bookSightList"></ul>
+        </dialog>
+        <dialog class="sheet" data-sheet="race" aria-labelledby="race-title">
+          <header><h2 id="race-title" data-x="raceHeading"></h2><button type="button" class="close" data-close data-s-label="close">×</button></header>
+          <p class="sheet-note" data-x="raceIntro"><span data-s="raceIntro"></span></p>
+          <p class="race-status" data-x="raceStatus" role="status"></p>
+          <ol class="rows roster" data-x="roster"></ol>
+          <div class="trap-row" data-x="trapRow" hidden><button type="button" class="ink-button secondary" data-x="trapCrow" data-s="trapCrow"></button><button type="button" class="ink-button secondary" data-x="trapVending" data-s="trapVending"></button></div>
+          <div class="sheet-actions"><button type="button" class="ink-button primary" data-x="raceAgain" data-s="raceAgain" hidden></button><button type="button" class="ink-button secondary" data-x="raceLeave" data-s="raceLeave"></button></div>
+        </dialog>
+        <dialog class="sheet narrow" data-sheet="signin" aria-labelledby="signin-title">
+          <header><h2 id="signin-title" data-s="guestTitle"></h2><button type="button" class="close" data-close data-s-label="close">×</button></header>
+          <form data-x="guestForm" class="guest-form">
+            <input data-x="guestName" name="name" maxlength="20" required autocomplete="nickname" />
+            <p class="sheet-note" data-s="guestHint"></p>
+            <button type="submit" class="ink-button primary" data-s="guestGo"></button>
+          </form>
+        </dialog>
+        <div class="toast" data-x="toast" role="status" aria-live="polite" data-on="false"></div>
+        <nav class="legal-links" aria-label="Legal"><a href="/privacy/" data-legal="privacy" data-copy="privacy"></a><a href="/terms/" data-legal="terms" data-copy="terms"></a></nav>
+        <footer class="desk-footer"><span data-copy="footer"></span><span data-copy="footerRight"></span></footer>
+      </div>
+    </template>
+  </body>
+</html>

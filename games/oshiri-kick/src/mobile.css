@@ -1,0 +1,74 @@
+/* Phone polish: one-row header, compact title, sticky result actions, bottom sheets, no
+   accidental browser gestures. Loaded last. */
+html { -webkit-text-size-adjust: 100%; }
+.desk button, .desk canvas { -webkit-tap-highlight-color: transparent; }
+.desk canvas { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+/* While playing, the page itself must not scroll, bounce or pull-to-refresh. */
+html:has(.desk[data-screen="game"]), body:has(.desk[data-screen="game"]) { overflow: hidden; overscroll-behavior: none; }
+.lang-cycle { display: none; }
+
+@media (max-width: 680px) {
+  /* Header in one row: seal, account, one language button, sound. */
+  .masthead { flex-wrap: nowrap; min-height: 56px; padding: 6px 0; gap: 8px; }
+  .brand > span:last-child { display: none; }
+  .settings { flex-wrap: nowrap; gap: 6px; }
+  .languages { display: none; }
+  .lang-cycle {
+    display: inline-flex; align-items: center; justify-content: center; min-height: var(--h-control); min-width: 56px;
+    padding: 0 10px; border: 1px solid var(--rule); background: var(--stock); font-size: 13px; font-weight: var(--mg-bold);
+  }
+  .account-chip { max-width: 170px; }
+
+  /* Result: the actions stay at the bottom of the screen while the card scrolls. */
+  .desk[data-screen="result"] .result-actions {
+    position: sticky; bottom: 0; z-index: 3; margin: 12px -14px 0; padding: 10px 14px calc(10px + env(safe-area-inset-bottom, 0px));
+    background: var(--stock); border-top: 2px solid var(--ink);
+  }
+  .desk[data-screen="result"] .flight-map { height: 140px; }
+
+  /* Panels slide up from the bottom, full width, like native sheets. */
+  .sheet {
+    width: 100%; max-width: 100%; margin: auto 0 0; max-height: 88dvh;
+    border-width: 3px 0 0; box-shadow: 0 -6px 0 var(--ink);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+  .sheet[open] { animation: sheet-up .2s ease-out; }
+  .sheet.narrow { width: 100%; }
+}
+/* Short phones: drop the intro paragraph so Start and the three entries fit on the first screen. */
+@media (max-width: 680px) and (max-height: 720px) {
+  .desk[data-screen="title"] .intro-copy { display: none; }
+  .desk[data-screen="title"] h1 { margin: 4px 0 2px !important; }
+  .desk[data-screen="title"] .logo svg { width: min(100%, 300px); }
+  .desk[data-screen="game"] .play-copy p { display: none; }
+}
+@keyframes sheet-up { from { transform: translateY(40px); opacity: .6; } to { transform: none; opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .sheet[open] { animation: none; } }
+
+/* Phones: the picture gives way so Start and the four entries are on the first screen. */
+@media (max-width: 680px) {
+  .desk[data-screen="title"] .canvas-frame canvas { height: clamp(132px, calc(100svh - 560px), 46svh) !important; }
+  .desk button, .desk summary, .desk [data-open] { touch-action: manipulation; }
+}
+/* Inside LINE: its own bar already names the app and has the close button, so ours gets out of
+   the way; nothing selects, bounces or pulls to refresh; the home indicator is respected. */
+html[data-line], html[data-line] body { overscroll-behavior: none; }
+html[data-line] .desk { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; padding-bottom: env(safe-area-inset-bottom, 0px); }
+html[data-line] .desk :is(input, textarea) { -webkit-user-select: text; user-select: text; }
+html[data-line] :is(.edition, .key-hint) { display: none; }
+/* The mark stays: it is the way back to the game list. */
+html[data-line] .brand > span:last-child { display: none; }
+html[data-line] .masthead { min-height: 44px; padding: 4px 0; border-top: 0; }
+html[data-line] .desk[data-screen="title"] h1 { margin-top: 2px !important; }
+html[data-line] .desk[data-screen="title"] .canvas-frame canvas { height: clamp(132px, calc(100svh - 400px), 46svh) !important; }
+html[data-line] .sheet { max-height: 92dvh; }
+
+@media (max-width: 680px) {
+  /* Four entries in a row: the labels shrink to fit rather than breaking mid-word. */
+  .ticket { padding-inline: 6px; }
+  .ticket span { font-size: clamp(10.5px, 3.2vw, 13px); white-space: nowrap; letter-spacing: 0; }
+  .ticket small { font-size: 9.5px; line-height: 1.25; }
+  /* Result: the report card already carries the landing picture and the map; the street view
+     under the buttons was a stray extra screen of scrolling. */
+  .desk[data-screen="result"] .stage { display: none; }
+}

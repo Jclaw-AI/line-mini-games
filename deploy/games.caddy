@@ -1,0 +1,6 @@
+# Example Caddy site for the server in deploy/docker-compose.yml. LINE needs HTTPS:
+# Caddy fetches the certificate itself once the domain points at this host.
+games.example.jp {
+  encode zstd gzip
+  reverse_proxy 127.0.0.1:3390
+}
